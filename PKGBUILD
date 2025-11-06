@@ -5,7 +5,7 @@
 _maintainer_name=$(awk -F': ' '/^# Maintainer:/{print $2; exit}' PKGBUILD)
 
 pkgname=burpsuite-professional
-_burp_display_version="2025.4.2"
+_burp_display_version="2025.10.2"
 pkgver=${_burp_display_version}
 pkgrel=1
 pkgdesc="Burp Suite Professional for Arch Linux (community maintained, requires loader)"
@@ -15,14 +15,14 @@ license=('custom:Proprietary::BurpSuitePro' 'MIT::PKGBUILD_and_Scripts')
 depends=('java-runtime-openjdk>=21' 'java-environment-openjdk>=21')
 optdepends=('jre-openjdk-headless: for running without GUI (if applicable to loader/activation)')
 source=(
-  "burpsuite_pro_latest.jar::https://portswigger-cdn.net/burp/releases/download?product=pro&type=Jar"
+  "burpsuite_pro_latest.jar::https://portswigger-cdn.net/burp/releases/download?product=pro&version=${_burp_display_version}&type=Jar"
   "loader.jar"
   "burp_suite.ico"
   "${pkgname}.desktop"
   "${pkgname}.sh"
   "${pkgname}.install"
 )
-sha256sums=('3695aaadd51ac4fbd4e0ed8ca652d345f9ea381db20bfcd0271ee8f6cb632825'
+sha256sums=('5ec0f2270a0431a9dff20c0f05811117419f1066a9b37ee558e85e8d68cb6901'
             'dcdf28acf360554a5a98d78f403c96ccea500be24b27d02b020e142820637c0a'
             '7ae3e5b9292a92c750eadcb7b272202b043c401eee2837aa7a775c41700c361c'
             'b52c392663ebadf1231c6a26222027cdbaef30dfbeef694c5a5aabf658a66797'

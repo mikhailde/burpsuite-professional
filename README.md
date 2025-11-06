@@ -62,7 +62,7 @@ Before you begin, ensure your system meets the following requirements:
 1.  **Clone This Repository:**
     ```bash
     git clone https://github.com/mikhailde/burpsuite-pro-archlinux.git
-    cd burpsuite-pro-archlinux/ 
+    cd burpsuite-pro-archlinux/
     ```
 
 2.  **Place `loader.jar`:**
