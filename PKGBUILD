@@ -1,6 +1,4 @@
 # Maintainer: mikhailde
-# Contributor: xiv3r (for original scripts/loader concept)
-# Contributor: Nixon-H (for nixon.jar loader)
 
 pkgname=burpsuite-professional
 pkgver=2026.12.4
@@ -8,68 +6,33 @@ pkgrel=1
 pkgdesc="Burp Suite Professional for Arch Linux (community maintained, requires loader)"
 arch=('any')
 url="https://portswigger.net/burp/pro"
-license=('custom:Proprietary::BurpSuitePro' 'MIT')
-depends=('java-runtime-openjdk>=21')
+license=('custom:Proprietary')
+depends=('java-runtime-openjdk>=21' 'hicolor-icon-theme')
 
 source=(
-  "burpsuite_pro_latest.jar::https://portswigger-cdn.net/burp/releases/download?product=desktop&version=${pkgver}&type=Jar"
+  "burpsuite-${pkgver}.jar::https://portswigger-cdn.net/burp/releases/download?product=desktop&version=${pkgver}&type=Jar"
   "loader.jar"
-  "burp_suite.ico"
+  "icon.svg"
   "${pkgname}.desktop"
   "${pkgname}.sh"
 )
 sha256sums=('52c8562165b23322092c1e670966a342f430e8131eec811bf90cd70530dac87c'
             '671781ec9784e91ef947a0b1ff3f10790fe315c83d6c3d82166d8a1d10f5799d'
-            '7ae3e5b9292a92c750eadcb7b272202b043c401eee2837aa7a775c41700c361c'
-            'b52c392663ebadf1231c6a26222027cdbaef30dfbeef694c5a5aabf658a66797'
-            '4751c76b4200e8c92fef0600de59124c150a3c14b0b74081110bc17856394795')
+            '8777077ed5b1809c8adde4c056a315f8ec8f1b79f4c4c0e60eb3582c4d7ab71d'
+            'c92a9a6fc89af7d8eaf805ea4d255c32b86242851546eaec0e81879ef92062d1'
+            'e9b84fd1286d78d6e3d0c93574d083d69ed208b34c730d0c8e64bd0d0adb0684')
 
 package() {
-  install -dm755 "${pkgdir}/opt/${pkgname}"
-  install -m644 "burpsuite_pro_latest.jar" "${pkgdir}/opt/${pkgname}/burpsuite_pro.jar"
+  install -Dm644 "burpsuite-${pkgver}.jar" "${pkgdir}/opt/${pkgname}/burpsuite_pro.jar"
   install -m644 "loader.jar" "${pkgdir}/opt/${pkgname}/loader.jar"
 
   install -Dm755 "${pkgname}.sh" "${pkgdir}/usr/bin/${pkgname}"
-  sed -i "s|__INSTALL_DIR__|/opt/${pkgname}|g" "${pkgdir}/usr/bin/${pkgname}"
-  sed -i "s|__PKG_NAME__|${pkgname}|g" "${pkgdir}/usr/bin/${pkgname}"
-
   install -Dm644 "${pkgname}.desktop" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
-  sed -i "s|__EXEC_PATH__|/usr/bin/${pkgname}|g" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
-  sed -i "s|__ICON_NAME__|${pkgname}|g" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
-  sed -i "s|__PKG_NAME_PRETTY__|Burp Suite Professional|g" "${pkgdir}/usr/share/applications/${pkgname}.desktop"
-
-  install -Dm644 "burp_suite.ico" "${pkgdir}/usr/share/pixmaps/${pkgname}.ico"
+  install -Dm644 "icon.svg" "${pkgdir}/usr/share/icons/hicolor/scalable/apps/${pkgname}.svg"
 
   install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
-
-  cat > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE_BurpSuitePro" <<LIC1
+  cat > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE" <<EOF
 Burp Suite Professional is proprietary software owned by PortSwigger Ltd.
-This Arch Linux package is community-maintained and facilitates installation.
 Use of this software is subject to PortSwigger's End User License Agreement (EULA).
-Purchasing an official license is recommended for commercial or production use.
-LIC1
-
-  cat > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE_PKGBUILD_and_Scripts" <<LIC2
-MIT License
-
-Copyright (c) 2026 mikhailde
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-LIC2
+EOF
 }
