@@ -1,0 +1,7 @@
+/*
+!/.gitignore
+!/PKGBUILD
+!/README.md
+!/*.desktop
+!/*.sh
+!/*.ico

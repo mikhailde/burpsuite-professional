@@ -1,39 +1,30 @@
 # Maintainer: mikhailde
 # Contributor: xiv3r (for original scripts/loader concept)
-# Contributor: h3110w0r1d-y (for BurpLoaderKeygen)
-
-_maintainer_name=$(awk -F': ' '/^# Maintainer:/{print $2; exit}' PKGBUILD)
+# Contributor: Nixon-H (for nixon.jar loader)
 
 pkgname=burpsuite-professional
-_burp_display_version="2025.10.2"
-pkgver=${_burp_display_version}
+pkgver=2026.12.4
 pkgrel=1
 pkgdesc="Burp Suite Professional for Arch Linux (community maintained, requires loader)"
 arch=('any')
 url="https://portswigger.net/burp/pro"
-license=('custom:Proprietary::BurpSuitePro' 'MIT::PKGBUILD_and_Scripts')
-depends=('java-runtime-openjdk>=21' 'java-environment-openjdk>=21')
-optdepends=('jre-openjdk-headless: for running without GUI (if applicable to loader/activation)')
+license=('custom:Proprietary::BurpSuitePro' 'MIT')
+depends=('java-runtime-openjdk>=21')
+
 source=(
-  "burpsuite_pro_latest.jar::https://portswigger-cdn.net/burp/releases/download?product=pro&version=${_burp_display_version}&type=Jar"
+  "burpsuite_pro_latest.jar::https://portswigger-cdn.net/burp/releases/download?product=desktop&version=${pkgver}&type=Jar"
   "loader.jar"
   "burp_suite.ico"
   "${pkgname}.desktop"
   "${pkgname}.sh"
-  "${pkgname}.install"
 )
-sha256sums=('5ec0f2270a0431a9dff20c0f05811117419f1066a9b37ee558e85e8d68cb6901'
-            'dcdf28acf360554a5a98d78f403c96ccea500be24b27d02b020e142820637c0a'
+sha256sums=('52c8562165b23322092c1e670966a342f430e8131eec811bf90cd70530dac87c'
+            '671781ec9784e91ef947a0b1ff3f10790fe315c83d6c3d82166d8a1d10f5799d'
             '7ae3e5b9292a92c750eadcb7b272202b043c401eee2837aa7a775c41700c361c'
             'b52c392663ebadf1231c6a26222027cdbaef30dfbeef694c5a5aabf658a66797'
-            '4751c76b4200e8c92fef0600de59124c150a3c14b0b74081110bc17856394795'
-            '43e4e5cd679fef913759c7cdbbca66dba32488a1259fd38ea00e7476a1d8b795')
-
-install=${pkgname}.install
+            '4751c76b4200e8c92fef0600de59124c150a3c14b0b74081110bc17856394795')
 
 package() {
-  cd "$srcdir"
-
   install -dm755 "${pkgdir}/opt/${pkgname}"
   install -m644 "burpsuite_pro_latest.jar" "${pkgdir}/opt/${pkgname}/burpsuite_pro.jar"
   install -m644 "loader.jar" "${pkgdir}/opt/${pkgname}/loader.jar"
@@ -51,22 +42,20 @@ package() {
 
   install -dm755 "${pkgdir}/usr/share/licenses/${pkgname}"
 
-  cat > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE_BurpSuitePro" <<EOF
+  cat > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE_BurpSuitePro" <<LIC1
 Burp Suite Professional is proprietary software owned by PortSwigger Ltd.
 This Arch Linux package is community-maintained and facilitates installation.
 Use of this software is subject to PortSwigger's End User License Agreement (EULA).
-This package may include or require third-party components to enable all features;
-refer to the source repository's README for details on licensing and usage.
 Purchasing an official license is recommended for commercial or production use.
-EOF
+LIC1
 
-  cat > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE_PKGBUILD_and_Scripts" <<EOF
+  cat > "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE_PKGBUILD_and_Scripts" <<LIC2
 MIT License
 
-Copyright (c) $(date +%Y) ${_maintainer_name}
+Copyright (c) 2026 mikhailde
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this PKGBUILD and associated documentation files (the "Software"), to deal
+of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
@@ -82,5 +71,5 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-EOF
+LIC2
 }
