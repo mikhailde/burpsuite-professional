@@ -1,62 +1,74 @@
 # Burp Suite Professional for Arch Linux
 
-A community-maintained PKGBUILD for Burp Suite Professional.
+[![Burp Suite](https://img.shields.io/badge/Burp%20Suite-v2026.12.4-orange.svg)](https://portswigger.net/burp/pro)
+[![Platform](https://img.shields.io/badge/Platform-Arch%20Linux-blue.svg)](https://archlinux.org)
 
-**Target Version:** `2026.12.4`
+A clean, community-maintained Arch Linux PKGBUILD recipe for **Burp Suite Professional**.
 
-> **Disclaimer:** This project is not affiliated with or endorsed by PortSwigger Ltd. This repository provides only installation scripts and does not distribute any proprietary binaries or activation tools. To use Burp Suite Professional, a valid license is required. If you choose to use third-party agents (`loader.jar`) for educational or evaluation purposes, you do so at your own risk. Buy an official license for commercial use.
+> **Disclaimer:** This repository contains only packaging scripts for Arch Linux and does not distribute proprietary binaries, licenses, or activation utilities. Burp Suite Professional is proprietary software of PortSwigger Ltd. For commercial operations, purchase an official license.
+
+## Features
+
+* **The Arch Way:** Fully managed via `pacman` with clean dependencies (`java-runtime-openjdk>=21`).
+* **HiDPI Ready:** Scalable SVG vector icon integrated into the system `hicolor` theme.
+* **Wayland & Performance:** Subpixel text anti-aliasing pre-configured; support for custom JVM memory tuning via `${BURP_JVM_OPTS}`.
+* **Clean System:** Zero wrapper bloat, no residual temporary build files.
 
 ## Prerequisites
 
-1. Install basic build tools and git:
-   ```bash
-   sudo pacman -S --needed base-devel git
-   ```
-2. Ensure Java 21+ is installed and set as your default Java environment:
-   ```bash
-   sudo pacman -S jre-openjdk
-   # Check current version (must be 21+)
-   java -version
-   ```
+Ensure you have basic packaging utilities and Git installed:
+
+```bash
+sudo pacman -S --needed base-devel git
+```
 
 ## Installation
 
-1. **Clone the repository:**
+1. **Clone this repository:**
    ```bash
    git clone https://github.com/mikhailde/burpsuite-pro-archlinux.git
    cd burpsuite-pro-archlinux
    ```
 
-2. **Prepare the activation agent:**
-   You must obtain the activation agent yourself. This PKGBUILD is configured for the agent from the **Nixon-H/burpsuite-professional-keygen** GitHub project.
-   * Rename the downloaded `nixon.jar` to `loader.jar`.
-   * Place `loader.jar` in the same directory as the `PKGBUILD`.
-   * Verify the SHA-256 checksum: `671781ec9784e91ef947a0b1ff3f10790fe315c83d6c3d82166d8a1d10f5799d`
+2. **Provide the Java Agent:**
+   * Tested with the instrumentation agent by **Nixon-H** (available on GitHub).
+   * Rename it to `loader.jar` and place it alongside the `PKGBUILD`.
+   * Verify the SHA-256 checksum:
+     ```text
+     671781ec9784e91ef947a0b1ff3f10790fe315c83d6c3d82166d8a1d10f5799d
+     ```
 
 3. **Build and install:**
    ```bash
    makepkg -si
    ```
-   *(This will download the official Burp Suite JAR, build the Arch package, and install it into `/opt/burpsuite-professional`).*
+   *The script will automatically fetch the official desktop package from PortSwigger CDN, verify checksums, and install the package to `/opt/burpsuite-professional`.*
 
 ## Activation & Usage
 
-1. Launch the keygen:
+1. Launch the agent management interface:
    ```bash
    java -jar /opt/burpsuite-professional/loader.jar
    ```
+
 2. Launch Burp Suite:
    ```bash
    burpsuite-professional
    ```
-3. Copy the license from the keygen to Burp.
-4. Select **Manual activation**.
-5. Copy the Request from Burp to the keygen, and paste the generated Response back to Burp.
+   *(Or launch it from your desktop application launcher / rofi / dmenu).*
 
-## Updating
+3. Complete the standard offline manual activation dialog.
 
+## Maintenance
+
+To update the package to future releases:
 ```bash
 cd burpsuite-pro-archlinux/
 git pull origin main
 makepkg -si
+```
+
+To remove:
+```bash
+sudo pacman -Rns burpsuite-professional
 ```
